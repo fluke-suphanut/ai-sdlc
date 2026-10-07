@@ -1,0 +1,6 @@
+.nt-quantity{display:inline-flex;align-items:center;justify-content:space-between;min-width:150px;height:var(--ds-detail-control-height,48px);border:1px solid var(--ds-border,#e5e5e5);border-radius:var(--ds-button-radius,3px);background:var(--ds-canvas,#fff);color:var(--ds-ink,#111);font-family:Arial,Helvetica,sans-serif}
+.nt-quantity button{display:grid;place-items:center;flex:none;width:46px;height:100%;padding:0;border:0;background:transparent;color:inherit;font-size:22px;font-weight:400;line-height:1;cursor:pointer}
+.nt-quantity button:disabled{color:#aaa;cursor:not-allowed}
+.nt-quantity button:not(:disabled):hover{background:var(--ds-soft,#f9f9f9)}
+.nt-quantity button:focus-visible{outline:2px solid var(--ds-accent,#f44713);outline-offset:-3px}
+.nt-quantity output{min-width:34px;text-align:center;font-size:14px;font-weight:700;line-height:1}

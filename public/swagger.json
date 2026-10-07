@@ -1,0 +1,333 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NovaTrend Storefront API",
+    "version": "0.1.0",
+    "description": "Backend contract drafted from the NovaTrend homepage and Wireless Headphone product page. Storefront and catalog read endpoints are implemented with SQLite. Cart and favorites remain proposed. Prices are integer US cents; the frontend formats them as USD. Proposed cart and favorites use an anonymous, server-managed session cookie. The server should create that cookie on the first stateful request; clients should send cookies on later requests. Same-origin writes should validate Origin. The /design page is a local component showcase and needs no API."
+  },
+  "servers": [
+    { "url": "/", "description": "Same-origin Next.js application" }
+  ],
+  "tags": [
+    { "name": "Storefront", "description": "Homepage content and merchandising" },
+    { "name": "Catalog", "description": "Categories, search, listings, and product detail" },
+    { "name": "Cart", "description": "Anonymous shopping bag" },
+    { "name": "Favorites", "description": "Anonymous saved products" },
+    { "name": "Utility", "description": "Existing sample endpoint" }
+  ],
+  "paths": {
+    "/api/storefront": {
+      "get": {
+        "tags": ["Storefront"],
+        "summary": "Get homepage content",
+        "description": "Returns announcements, hero content, categories, new arrivals, best sellers, active promotions, and service highlights in display order.",
+        "operationId": "getStorefront",
+        "x-implementation-status": "live",
+        "responses": {
+          "200": { "description": "Homepage data", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Storefront" } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "List product categories",
+        "operationId": "listCategories",
+        "x-implementation-status": "live",
+        "responses": {
+          "200": { "description": "Categories in display order", "content": { "application/json": { "schema": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } } } } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Search and browse products",
+        "description": "The homepage New Arrivals, Best Sellers, sale links, category cards, and search form use this endpoint. Filters combine with AND. A search with no matches returns an empty items array.",
+        "operationId": "listProducts",
+        "x-implementation-status": "live",
+        "parameters": [
+          { "name": "q", "in": "query", "description": "Case-insensitive name and description search. Trim whitespace before searching.", "schema": { "type": "string", "minLength": 1, "maxLength": 100 }, "example": "headphone" },
+          { "name": "category", "in": "query", "description": "Category slug from GET /api/categories.", "schema": { "type": "string" }, "example": "electronics" },
+          { "name": "collection", "in": "query", "description": "Merchandising rail or promotion.", "schema": { "type": "string", "enum": ["new-arrivals", "best-sellers", "sale"] } },
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["featured", "price-asc", "price-desc", "newest"], "default": "featured" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 12 } }
+        ],
+        "responses": {
+          "200": { "description": "Matching products", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductList" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/products/{productId}": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Get product detail",
+        "description": "The Wireless Headphone page is the reference for images, finish, price, availability, rating, copy, and highlights. productId is a stable slug such as wireless-headphone.",
+        "operationId": "getProduct",
+        "x-implementation-status": "live",
+        "parameters": [ { "$ref": "#/components/parameters/ProductId" } ],
+        "responses": {
+          "200": { "description": "Product detail", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductDetail" } } } },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/cart": {
+      "get": {
+        "tags": ["Cart"],
+        "summary": "Get current bag",
+        "description": "Returns an empty cart when this browser has no items. Set an anonymous session cookie if one is absent.",
+        "operationId": "getCart",
+        "responses": {
+          "200": { "description": "Current cart", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/cart/items": {
+      "post": {
+        "tags": ["Cart"],
+        "summary": "Add a product to the bag",
+        "description": "If the product is already in the bag, add quantity to the existing item. Validate the resulting quantity against stock and maxPerOrder; prices are recalculated by the server.",
+        "operationId": "addCartItem",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AddCartItemRequest" } } } },
+        "responses": {
+          "200": { "description": "Updated cart, including item count and subtotal", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/UnprocessableEntity" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/cart/items/{itemId}": {
+      "patch": {
+        "tags": ["Cart"],
+        "summary": "Set an item's quantity",
+        "description": "Quantity is an absolute value, not an increment. Use DELETE to remove an item.",
+        "operationId": "updateCartItem",
+        "parameters": [ { "$ref": "#/components/parameters/ItemId" } ],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UpdateCartItemRequest" } } } },
+        "responses": {
+          "200": { "description": "Updated cart", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "409": { "$ref": "#/components/responses/Conflict" },
+          "422": { "$ref": "#/components/responses/UnprocessableEntity" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      },
+      "delete": {
+        "tags": ["Cart"],
+        "summary": "Remove an item from the bag",
+        "operationId": "removeCartItem",
+        "parameters": [ { "$ref": "#/components/parameters/ItemId" } ],
+        "responses": {
+          "200": { "description": "Updated cart", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Cart" } } } },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/favorites": {
+      "get": {
+        "tags": ["Favorites"],
+        "summary": "List saved products",
+        "description": "Returns products in the current browser's anonymous session, newest saved first.",
+        "operationId": "listFavorites",
+        "responses": {
+          "200": { "description": "Saved products", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FavoriteList" } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/favorites/{productId}": {
+      "put": {
+        "tags": ["Favorites"],
+        "summary": "Save a product",
+        "description": "Idempotent: saving an already saved product leaves one saved entry.",
+        "operationId": "saveFavorite",
+        "parameters": [ { "$ref": "#/components/parameters/ProductId" } ],
+        "responses": {
+          "200": { "description": "Updated saved products", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FavoriteList" } } } },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      },
+      "delete": {
+        "tags": ["Favorites"],
+        "summary": "Remove a saved product",
+        "description": "Idempotent: removing a product that is not saved leaves the list unchanged.",
+        "operationId": "removeFavorite",
+        "parameters": [ { "$ref": "#/components/parameters/ProductId" } ],
+        "responses": {
+          "200": { "description": "Updated saved products", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FavoriteList" } } } },
+          "500": { "$ref": "#/components/responses/InternalError" }
+        }
+      }
+    },
+    "/api/hello": {
+      "get": {
+        "tags": ["Utility"],
+        "summary": "Existing hello endpoint",
+        "operationId": "getHello",
+        "x-implementation-status": "live",
+        "responses": {
+          "200": { "description": "Greeting", "content": { "application/json": { "schema": { "type": "object", "required": ["message"], "properties": { "message": { "type": "string", "example": "Hello World" } } } } } }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "ProductId": { "name": "productId", "in": "path", "required": true, "description": "Stable product slug", "schema": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, "example": "wireless-headphone" },
+      "ItemId": { "name": "itemId", "in": "path", "required": true, "description": "Cart line identifier returned by GET /api/cart", "schema": { "type": "string", "format": "uuid" } }
+    },
+    "responses": {
+      "BadRequest": { "description": "Malformed JSON or invalid query/filter", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" }, "example": { "error": { "code": "INVALID_REQUEST", "message": "The request is invalid.", "details": [ { "field": "limit", "reason": "Must be between 1 and 50." } ] }, "requestId": "req_01" } } } },
+      "NotFound": { "description": "Product or cart item does not exist", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" }, "example": { "error": { "code": "NOT_FOUND", "message": "The requested resource was not found." }, "requestId": "req_01" } } } },
+      "Conflict": { "description": "Requested quantity exceeds available stock", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" }, "example": { "error": { "code": "OUT_OF_STOCK", "message": "Only 2 items are available." }, "requestId": "req_01" } } } },
+      "UnprocessableEntity": { "description": "Quantity is outside the allowed purchase range", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" }, "example": { "error": { "code": "INVALID_QUANTITY", "message": "Quantity must be between 1 and 10.", "details": [ { "field": "quantity", "reason": "Must be between 1 and 10." } ] }, "requestId": "req_01" } } } },
+      "InternalError": { "description": "Unexpected server error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" }, "example": { "error": { "code": "INTERNAL_ERROR", "message": "Something went wrong. Please try again." }, "requestId": "req_01" } } } }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object", "description": "USD amount in cents. Avoid floating-point totals.", "required": ["amount", "currency"],
+        "properties": { "amount": { "type": "integer", "minimum": 0, "example": 3999 }, "currency": { "type": "string", "enum": ["USD"] } }
+      },
+      "Image": {
+        "type": "object", "required": ["url", "alt"],
+        "properties": { "url": { "type": "string", "format": "uri-reference", "example": "/products/wireless-headphone-main.png" }, "alt": { "type": "string", "example": "Graphite wireless over-ear headphones" } }
+      },
+      "Category": {
+        "type": "object", "required": ["slug", "name", "image"],
+        "properties": { "slug": { "type": "string", "example": "electronics" }, "name": { "type": "string", "example": "Electronics" }, "image": { "$ref": "#/components/schemas/Image" } }
+      },
+      "ProductCard": {
+        "type": "object", "required": ["id", "name", "category", "price", "images", "rating", "reviewCount", "badge", "available"],
+        "properties": {
+          "id": { "type": "string", "description": "Stable slug used in URLs", "example": "wireless-headphone" },
+          "name": { "type": "string", "example": "Wireless Headphone" },
+          "category": { "type": "string", "description": "Category slug", "example": "electronics" },
+          "price": { "$ref": "#/components/schemas/Money" },
+          "compareAtPrice": { "$ref": "#/components/schemas/Money" },
+          "images": { "type": "array", "minItems": 1, "items": { "$ref": "#/components/schemas/Image" } },
+          "rating": { "type": "number", "minimum": 0, "maximum": 5, "example": 4.8 },
+          "reviewCount": { "type": "integer", "minimum": 0, "example": 156 },
+          "badge": { "type": "string", "enum": ["new", "sale", "bestseller", "none"], "example": "new" },
+          "available": { "type": "boolean" },
+          "shortDescription": { "type": "string", "example": "Everyday sound, made yours." }
+        }
+      },
+      "ProductDetail": {
+        "allOf": [
+          { "$ref": "#/components/schemas/ProductCard" },
+          { "type": "object", "required": ["description", "finish", "highlights", "stock", "maxPerOrder"], "properties": {
+            "description": { "type": "string", "example": "Soft cushions and an easy wireless connection for everyday listening." },
+            "finish": { "type": "string", "example": "Graphite" },
+            "highlights": { "type": "array", "items": { "type": "string" }, "example": ["Comfort, all day", "Stay in your moment", "Quietly confident"] },
+            "stock": { "type": "integer", "minimum": 0, "description": "Currently available units" },
+            "maxPerOrder": { "type": "integer", "minimum": 1, "example": 10 }
+          } }
+        ]
+      },
+      "ProductList": {
+        "type": "object", "required": ["items", "page", "limit", "total", "totalPages"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/ProductCard" } },
+          "page": { "type": "integer", "minimum": 1 },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+          "total": { "type": "integer", "minimum": 0 },
+          "totalPages": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "Promotion": {
+        "type": "object", "required": ["id", "title", "description", "image", "target"],
+        "properties": {
+          "id": { "type": "string", "example": "flash-sale" },
+          "title": { "type": "string", "example": "Up To 20% Off" },
+          "description": { "type": "string", "example": "Limited-time finds" },
+          "image": { "$ref": "#/components/schemas/Image" },
+          "target": { "type": "string", "description": "Relative storefront URL for the CTA", "example": "/search?collection=sale" },
+          "endsAt": { "type": "string", "format": "date-time", "description": "Optional sale deadline; absent for evergreen collections. Countdown derives from this time." }
+        }
+      },
+      "Hero": {
+        "type": "object", "required": ["eyebrow", "title", "description", "image", "target"],
+        "properties": {
+          "eyebrow": { "type": "string", "example": "TRENDING NOW" },
+          "title": { "type": "string", "example": "Discover Products You'll Love" },
+          "description": { "type": "string", "example": "Shop the latest trending products curated for modern lifestyles." },
+          "image": { "$ref": "#/components/schemas/Image" },
+          "target": { "type": "string", "example": "/search?collection=new-arrivals" }
+        }
+      },
+      "ServiceHighlight": {
+        "type": "object", "required": ["title", "description", "icon"],
+        "properties": { "title": { "type": "string", "example": "Free Shipping" }, "description": { "type": "string", "example": "On orders over $50" }, "icon": { "type": "string", "example": "truck" } }
+      },
+      "Storefront": {
+        "type": "object", "required": ["announcements", "hero", "categories", "newArrivals", "bestSellers", "promotions", "services"],
+        "properties": {
+          "announcements": { "type": "array", "items": { "type": "string" }, "example": ["Free Worldwide Shipping Over $50", "Limited Time Deals Up To 20% Off"] },
+          "hero": { "$ref": "#/components/schemas/Hero" },
+          "categories": { "type": "array", "items": { "$ref": "#/components/schemas/Category" } },
+          "newArrivals": { "type": "array", "items": { "$ref": "#/components/schemas/ProductCard" } },
+          "bestSellers": { "type": "array", "items": { "$ref": "#/components/schemas/ProductCard" } },
+          "promotions": { "type": "array", "items": { "$ref": "#/components/schemas/Promotion" } },
+          "services": { "type": "array", "items": { "$ref": "#/components/schemas/ServiceHighlight" } }
+        }
+      },
+      "AddCartItemRequest": {
+        "type": "object", "additionalProperties": false, "required": ["productId", "quantity"],
+        "properties": { "productId": { "type": "string", "example": "wireless-headphone" }, "quantity": { "type": "integer", "minimum": 1, "example": 2 } }
+      },
+      "UpdateCartItemRequest": {
+        "type": "object", "additionalProperties": false, "required": ["quantity"],
+        "properties": { "quantity": { "type": "integer", "minimum": 1, "example": 3 } }
+      },
+      "CartItem": {
+        "type": "object", "required": ["id", "product", "quantity", "lineTotal"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "product": { "$ref": "#/components/schemas/ProductCard" },
+          "quantity": { "type": "integer", "minimum": 1 },
+          "lineTotal": { "$ref": "#/components/schemas/Money" }
+        }
+      },
+      "Cart": {
+        "type": "object", "required": ["items", "itemCount", "subtotal"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/CartItem" } },
+          "itemCount": { "type": "integer", "minimum": 0, "description": "Sum of quantities, used by the bag badge" },
+          "subtotal": { "$ref": "#/components/schemas/Money" }
+        }
+      },
+      "FavoriteList": {
+        "type": "object", "required": ["items", "count"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/ProductCard" } },
+          "count": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object", "required": ["error", "requestId"],
+        "properties": {
+          "error": { "type": "object", "required": ["code", "message"], "properties": {
+            "code": { "type": "string", "enum": ["INVALID_REQUEST", "NOT_FOUND", "OUT_OF_STOCK", "INVALID_QUANTITY", "INTERNAL_ERROR"] },
+            "message": { "type": "string", "description": "Safe, human-readable message" },
+            "details": { "type": "array", "items": { "type": "object", "required": ["field", "reason"], "properties": { "field": { "type": "string" }, "reason": { "type": "string" } } } }
+          } },
+          "requestId": { "type": "string", "description": "Trace identifier for support and logs" }
+        }
+      }
+    }
+  }
+}

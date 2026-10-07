@@ -19,6 +19,10 @@
 
 # production
 /build
+/data/*.sqlite*
+/test-results/
+/playwright-report/
+/graphify-out/
 
 # misc
 .DS_Store

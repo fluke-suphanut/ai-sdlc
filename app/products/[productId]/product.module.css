@@ -1,0 +1,18 @@
+:global(body:has([data-catalog-product])) { width: auto; zoom: 1; overflow-x: auto; background: #fff; color: #111; font-size: 15px; }
+.page { min-height: 100vh; font-family: Arial, Helvetica, sans-serif; }
+.header { display: flex; align-items: center; justify-content: space-between; padding: 20px max(28px, calc((100vw - 1160px) / 2)); border-bottom: 1px solid #eee; font-size: 13px; }
+.brand { font-size: 22px; font-weight: 800; letter-spacing: -1px; }
+.brand span, .eyebrow { color: #f44713; }
+.layout { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; max-width: 1216px; margin: 0 auto; padding: 70px 28px; }
+.image { min-height: 480px; display: grid; place-items: center; background: #f8f8f8; border-radius: 8px; overflow: hidden; }
+.imageInner { width: 100%; min-height: 480px; background-size: cover; background-position: center; }
+.eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.details h1 { margin: 10px 0 15px; font-size: clamp(36px, 5vw, 58px); letter-spacing: -2px; line-height: 1; }
+.rating { color: #e37420; }
+.price { display: inline-block; margin: 20px 0; font-size: 30px; }
+.compare { margin-left: 12px; color: #999; }
+.description { max-width: 480px; color: #555; line-height: 1.7; }
+.details > p { line-height: 1.6; }
+.details ul { margin: 25px 0; padding-left: 20px; line-height: 1.8; }
+.action { display: inline-block; margin-top: 20px; padding: 15px 22px; background: #f44713; color: #fff; border-radius: 4px; font-size: 13px; font-weight: 700; }
+@media (max-width: 740px) { .layout { grid-template-columns: 1fr; padding: 25px 20px 60px; gap: 30px; } .image, .imageInner { min-height: 320px; } }

@@ -1,0 +1,16 @@
+{
+  "dangerous-command-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"require(require('node:child_process').execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim()+'/scripts/command-guard.cjs').run('antigravity')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

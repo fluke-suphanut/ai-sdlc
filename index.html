@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>NovaTrend — Discover Products You'll Love</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.7 4.7 0 0 1 8.5-2.7 4.7 4.7 0 0 1 8.5 2.7Z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.6"/><path d="M4.3 20c.3-4.1 3.2-6.2 7.7-6.2s7.4 2.1 7.7 6.2Z"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.2 3.5h2.9l2.3 12.1h11.5l2.4-8.9H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8z"/><circle cx="6.5" cy="18" r="1.7"/><circle cx="18" cy="18" r="1.7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="1"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 4v4m-2-2h4"/></symbol>
+      <symbol id="i-return" viewBox="0 0 24 24"><path d="M21 9a9 9 0 0 0-15.4-4L3 7.5M3 3v4.5h4.5M3 15a9 9 0 0 0 15.4 4l2.6-2.5M21 21v-4.5h-4.5"/></symbol>
+      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 13V11a9 9 0 0 1 18 0v2M3 13h3v7H5a2 2 0 0 1-2-2Zm18 0h-3v7h1a2 2 0 0 0 2-2Zm-3 7a5 5 0 0 1-5 3h-2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5.3-3.1 9-8 11-4.9-2-8-5.7-8-11V5z"/><path d="m9 11 2 2 4-4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    </svg>
+
+    <div class="announcement" aria-label="Store offers">
+      <span>🚚&nbsp; Free Worldwide Shipping Over $50</span><i></i>
+      <span>🚀&nbsp; Summer Sale Up To 70% Off</span><i></i>
+      <span>⚡&nbsp; Limited Time Flash Deals</span>
+    </div>
+
+    <header class="site-header">
+      <a href="#top" class="logo" aria-label="NovaTrend home">Nova<span>Trend</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#top">Home</a><a href="#arrivals">Shop</a><a href="#arrivals">New Arrivals</a><a href="#best-sellers">Best Sellers</a>
+        <a href="#categories">Categories <svg class="chevron"><use href="#i-chevron"/></svg></a><a href="#benefits">About</a><a href="#promotions">Blog</a><a href="#benefits">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Open search" aria-expanded="false"><svg><use href="#i-search"/></svg></button>
+        <button class="icon-button favorite-toggle" type="button" aria-label="Show favorites"><svg><use href="#i-heart"/></svg></button>
+        <button class="icon-button account-toggle" type="button" aria-label="Account information"><svg><use href="#i-user"/></svg></button>
+        <button class="icon-button cart-toggle" type="button" aria-label="View cart"><svg><use href="#i-cart"/></svg><span class="cart-count" aria-live="polite">3</span></button>
+      </div>
+      <form class="search-popover" role="search" hidden><label for="site-search">Search products</label><input id="site-search" type="search" placeholder="Search products…" /><button type="submit">Search</button></form>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">TRENDING NOW</p>
+          <h1 id="hero-title">Discover Products<br />You’ll Love</h1>
+          <p class="hero-copy">Shop the latest trending products<br />curated for modern lifestyles.</p>
+          <div class="hero-ctas"><a class="button button-orange" href="#arrivals">Shop Now <svg><use href="#i-arrow"/></svg></a><a class="button button-outline" href="#categories">Explore Collection</a></div>
+          <div class="trust-line"><div class="avatars" aria-hidden="true"><span class="avatar a1"></span><span class="avatar a2"></span><span class="avatar a3"></span><span class="avatar a4"></span></div><span>Loved by 50,000+ customers worldwide</span></div>
+        </div>
+        <div class="floating-card shoe-card"><div class="mini-image shoe-image"></div><strong>Air Max 270</strong><b>$129.99</b></div>
+        <div class="floating-card watch-card"><div class="mini-image watch-image"></div><strong>Smart Watch</strong><b>$99.99</b></div>
+        <a href="/products/wireless-headphone" class="floating-card headphones-card" aria-label="View Wireless Headphone"><div class="mini-image headphones-image"></div><strong>Wireless Headphone</strong><b>$39.99</b></a>
+        <div class="floating-card bottle-card"><div class="mini-image bottle-image"></div><strong>Water Bottle</strong><b>$24.99</b></div>
+      </section>
+
+      <section class="service-strip" aria-label="Our services">
+        <div class="service"><svg><use href="#i-truck"/></svg><div><strong>Free Shipping</strong><span>On orders over $50</span></div></div>
+        <div class="service"><svg><use href="#i-lock"/></svg><div><strong>Secure Payments</strong><span>100% secure checkout</span></div></div>
+        <div class="service"><svg><use href="#i-return"/></svg><div><strong>Easy Returns</strong><span>30-day return policy</span></div></div>
+        <div class="service"><svg><use href="#i-headset"/></svg><div><strong>24/7 Support</strong><span>Always here to help</span></div></div>
+      </section>
+
+      <div class="page-sections">
+        <section id="categories" class="section categories-section" aria-labelledby="category-heading">
+          <div class="section-heading"><h2 id="category-heading">Shop by Categories</h2><a href="#category-list">View All Categories <svg><use href="#i-arrow"/></svg></a></div>
+          <div id="category-list" class="category-list">
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-fashion"></div><div class="category-caption"><strong>Fashion</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-electronics"></div><div class="category-caption"><strong>Electronics</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-beauty"></div><div class="category-caption"><strong>Beauty</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-fitness"></div><div class="category-caption"><strong>Fitness</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-home"></div><div class="category-caption"><strong>Home Decor</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+            <a href="#arrivals" class="category-card"><div class="category-photo photo-accessories"></div><div class="category-caption"><strong>Accessories</strong><span>Shop Now</span><svg><use href="#i-arrow"/></svg></div></a>
+          </div>
+        </section>
+
+        <section id="arrivals" class="section arrivals-section" aria-labelledby="arrival-heading">
+          <div class="section-heading"><h2 id="arrival-heading">New Arrivals</h2><a href="#arrival-list">View All New Arrivals <svg><use href="#i-arrow"/></svg></a></div>
+          <button class="rail-arrow rail-prev" type="button" aria-label="Scroll arrivals left">‹</button>
+          <div id="arrival-list" class="arrival-list">
+            <article class="product-card"><div class="product-photo photo-hoodie"></div><span class="product-badge badge-black">New</span><button class="heart-button" type="button" aria-label="Favorite Essential Hoodie" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3>Essential Hoodie</h3><strong>$59.99</strong><div class="rating"><span>★★★★★</span><small>(120)</small></div><button class="add-cart" type="button" aria-label="Add Essential Hoodie to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+            <article class="product-card"><div class="product-photo photo-shoe"></div><span class="product-badge badge-orange">-20%</span><button class="heart-button" type="button" aria-label="Favorite Air Max 270" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3>Air Max 270</h3><strong>$129.99 <del>$159.99</del></strong><div class="rating"><span>★★★★★</span><small>(98)</small></div><button class="add-cart" type="button" aria-label="Add Air Max 270 to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+            <article class="product-card"><div class="product-photo photo-headphones"></div><span class="product-badge badge-black">New</span><button class="heart-button" type="button" aria-label="Favorite Wireless Headphone" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3><a href="/products/wireless-headphone">Wireless Headphone</a></h3><strong>$39.99</strong><div class="rating"><span>★★★★★</span><small>(156)</small></div><button class="add-cart" type="button" aria-label="Add Wireless Headphone to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+            <article class="product-card"><div class="product-photo photo-smartwatch"></div><span class="product-badge badge-orange">-15%</span><button class="heart-button" type="button" aria-label="Favorite Smart Watch Series 9" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3>Smart Watch Series 9</h3><strong>$199.99 <del>$229.99</del></strong><div class="rating"><span>★★★★★</span><small>(87)</small></div><button class="add-cart" type="button" aria-label="Add Smart Watch Series 9 to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+            <article class="product-card"><div class="product-photo photo-bottle"></div><span class="product-badge badge-black">New</span><button class="heart-button" type="button" aria-label="Favorite Stainless Steel Bottle" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3>Stainless Steel Bottle</h3><strong>$24.99</strong><div class="rating"><span>★★★★★</span><small>(76)</small></div><button class="add-cart" type="button" aria-label="Add Stainless Steel Bottle to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+            <article class="product-card"><div class="product-photo photo-glasses"></div><span class="product-badge badge-orange">-10%</span><button class="heart-button" type="button" aria-label="Favorite Aviator Sunglasses" aria-pressed="false"><svg><use href="#i-heart"/></svg></button><div class="product-info"><h3>Aviator Sunglasses</h3><strong>$89.99 <del>$99.99</del></strong><div class="rating"><span>★★★★★</span><small>(113)</small></div><button class="add-cart" type="button" aria-label="Add Aviator Sunglasses to cart"><svg><use href="#i-cart"/></svg></button></div></article>
+          </div>
+          <button class="rail-arrow rail-next" type="button" aria-label="Scroll arrivals right">›</button>
+        </section>
+
+        <section id="best-sellers" class="section sellers-section" aria-labelledby="sellers-heading">
+          <div class="section-heading"><h2 id="sellers-heading">Best Sellers</h2><a href="#seller-list">View All Best Sellers <svg><use href="#i-arrow"/></svg></a></div>
+          <div id="seller-list" class="seller-list">
+            <article class="seller-card"><div class="seller-photo seller-hoodie"></div><span class="seller-badge">Bestseller</span><div class="seller-details"><h3>Classic Hoodie</h3><strong>$59.99</strong><div class="rating"><span>★★★★★</span><small>(120)</small></div><p>Premium quality hoodie perfect<br />for everyday wear.</p><div class="seller-actions"><button type="button" class="quick-add">Quick Add</button><button type="button" class="cart-mini" aria-label="Add Classic Hoodie to cart"><svg><use href="#i-cart"/></svg></button></div></div></article>
+            <article class="seller-card"><div class="seller-photo seller-shoe"></div><span class="seller-badge">Bestseller</span><div class="seller-details"><h3>Air Max 270</h3><strong>$129.99</strong><div class="rating"><span>★★★★★</span><small>(98)</small></div><p>Iconic comfort meets<br />modern style.</p><div class="seller-actions"><button type="button" class="quick-add">Quick Add</button><button type="button" class="cart-mini" aria-label="Add Air Max 270 to cart"><svg><use href="#i-cart"/></svg></button></div></div></article>
+            <article class="seller-card"><div class="seller-photo seller-headphones"></div><span class="seller-badge">Bestseller</span><div class="seller-details"><h3>Sony WH-1000XM5</h3><strong>$349.99</strong><div class="rating"><span>★★★★★</span><small>(75)</small></div><p>Industry-leading noise<br />cancellation.</p><div class="seller-actions"><button type="button" class="quick-add">Quick Add</button><button type="button" class="cart-mini" aria-label="Add Sony WH-1000XM5 to cart"><svg><use href="#i-cart"/></svg></button></div></div></article>
+          </div>
+        </section>
+
+        <section id="promotions" class="promotions" aria-label="Current promotions">
+          <div class="promo promo-sale"><div class="promo-photo sale-photo" aria-hidden="true"></div><div class="promo-content"><p>Flash Sale</p><h2>Up To 70% Off</h2><div class="countdown" aria-label="Sale countdown"><span><b>02</b>Days</span><em>:</em><span><b>15</b>Hours</span><em>:</em><span><b>45</b>Mins</span><em>:</em><span><b>30</b>Secs</span></div><a href="#arrivals">Shop Sale Now</a></div></div>
+          <div class="promo promo-summer"><div class="promo-photo summer-photo" aria-hidden="true"></div><div class="promo-content"><p>New Collection</p><h2>Summer 2025</h2><span>Discover the latest trends<br />and fresh styles.</span><a href="#categories">Shop Collection</a></div></div>
+        </section>
+
+        <section id="benefits" class="benefits" aria-label="Why shop with NovaTrend">
+          <div><svg><use href="#i-shield"/></svg><span><strong>Premium Quality</strong><small>Guaranteed best materials</small></span></div>
+          <div><svg><use href="#i-truck"/></svg><span><strong>Fast Delivery</strong><small>Quick and reliable shipping</small></span></div>
+          <div><svg><use href="#i-lock"/></svg><span><strong>Secure Checkout</strong><small>Your data is protected</small></span></div>
+          <div><svg><use href="#i-check"/></svg><span><strong>Customer Satisfaction</strong><small>Top rated by our customers</small></span></div>
+        </section>
+      </div>
+    </main>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

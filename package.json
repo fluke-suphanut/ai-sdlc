@@ -5,18 +5,34 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node reference/build-design-html.mjs",
+    "design:html": "node reference/build-design-html.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "npm run test:backend && npm run test:e2e && npm run test:hooks",
+    "test:e2e": "playwright test",
+    "test:backend": "node scripts/run-backend-tests.mjs",
+    "test:hooks": "node --test tests/hooks/command-guard.test.mjs",
+    "db:seed": "npm run build && node scripts/seed-db.mjs"
   },
   "dependencies": {
+    "better-sqlite3": "^11.9.1",
     "next": "16.3.6",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.9"
   }
 }
