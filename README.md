@@ -1,5 +1,7 @@
 # NovaTrend
 
+![Banner: a black loop track links a rolled blueprint, red building blocks, a shield and a shopping bag](docs/banner.png)
+
 Next.js App Router homepage reconstructed from the [Pinterest reference](https://www.pinterest.com/pin/1102537552559905204/).
 
 ## Run locally
